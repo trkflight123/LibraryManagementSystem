@@ -1,0 +1,339 @@
+﻿<Page x:Class="LibraryManagementSystem.Pages.DashboardPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="White">
+
+    <Page.Resources>
+
+        <!-- Card Style -->
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="#F3F3F3"/>
+            <Setter Property="CornerRadius" Value="18"/>
+            <Setter Property="Padding" Value="15"/>
+        </Style>
+
+        <!-- DataGrid Header Style -->
+        <Style x:Key="GridHeaderStyle" TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#6957FF"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+
+        <!-- Action Button Style -->
+        <Style x:Key="ActionButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+    </Page.Resources>
+
+    <Grid Margin="28,10,28,25">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="65"/>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="145"/>
+            <RowDefinition Height="165"/>
+            <RowDefinition Height="140"/>
+        </Grid.RowDefinitions>
+
+        <!-- Top Rounded Search/Header Bar -->
+        <Border Grid.Row="0"
+                Background="#EEEEEE"
+                CornerRadius="25"
+                Height="45"
+                VerticalAlignment="Center"/>
+
+        <!-- Page Title -->
+        <TextBlock Grid.Row="1"
+                   Text="Dashboard"
+                   FontSize="30"
+                   FontWeight="Bold"
+                   VerticalAlignment="Center"
+                   Foreground="Black"/>
+
+        <!-- Dashboard Cards -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="20"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="20"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="20"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Total Books -->
+            <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="85"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Text="📖"
+                               FontSize="48"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock x:Name="txtTotalBooks"
+                                   Text="0"
+                                   FontSize="36"
+                                   FontWeight="Bold"
+                                   Foreground="Black"/>
+
+                        <TextBlock Text="Total Books"
+                                   FontSize="14"
+                                   FontWeight="Bold"
+                                   Foreground="Black"/>
+
+                        <TextBlock Text="view more ->"
+                                   FontSize="12"
+                                   Foreground="#0078D7"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Total Members -->
+            <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="85"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Text="👤"
+                               FontSize="48"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock x:Name="txtTotalMembers"
+                                   Text="0"
+                                   FontSize="36"
+                                   FontWeight="Bold"
+                                   Foreground="Black"/>
+
+                        <TextBlock Text="Total Members"
+                                   FontSize="14"
+                                   FontWeight="Bold"
+                                   Foreground="Black"/>
+
+                        <TextBlock Text="view more ->"
+                                   FontSize="12"
+                                   Foreground="#0078D7"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Books Borrowed -->
+            <Border Grid.Column="4" Style="{StaticResource CardStyle}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="85"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Text="📚"
+                               FontSize="48"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock x:Name="txtBooksBorrowed"
+                                   Text="0"
+                                   FontSize="36"
+                                   FontWeight="Bold"
+                                   Foreground="Black"/>
+
+                        <TextBlock Text="Books Borrowed"
+                                   FontSize="14"
+                                   FontWeight="Bold"
+                                   Foreground="Black"/>
+
+                        <TextBlock Text="view more ->"
+                                   FontSize="12"
+                                   Foreground="#0078D7"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Overdue Books -->
+            <Border Grid.Column="6" Style="{StaticResource CardStyle}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="85"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Text="⏰"
+                               FontSize="48"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock x:Name="txtOverdueBooks"
+                                   Text="0"
+                                   FontSize="36"
+                                   FontWeight="Bold"
+                                   Foreground="Black"/>
+
+                        <TextBlock Text="Overdue Books"
+                                   FontSize="14"
+                                   FontWeight="Bold"
+                                   Foreground="Black"/>
+
+                        <TextBlock Text="view more ->"
+                                   FontSize="12"
+                                   Foreground="#0078D7"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Recent Transactions and Action Buttons -->
+        <Grid Grid.Row="3" Margin="0,10,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="20"/>
+                <ColumnDefinition Width="250"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Recent Transactions -->
+            <Border Grid.Column="0"
+                    Background="#F3F3F3"
+                    CornerRadius="18"
+                    Padding="12">
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="28"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Recent Transactions"
+                               FontSize="15"
+                               FontWeight="Bold"
+                               Foreground="Black"/>
+
+                    <DataGrid x:Name="RecentTransactionsGrid"
+                              Grid.Row="1"
+                              AutoGenerateColumns="False"
+                              CanUserAddRows="False"
+                              IsReadOnly="True"
+                              HeadersVisibility="Column"
+                              Background="White"
+                              BorderThickness="0"
+                              RowHeight="30"
+                              ColumnHeaderStyle="{StaticResource GridHeaderStyle}">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID"
+                                                Binding="{Binding Id}"
+                                                Width="70"/>
+
+                            <DataGridTextColumn Header="Book Title"
+                                                Binding="{Binding BookTitle}"
+                                                Width="*"/>
+
+                            <DataGridTextColumn Header="Member"
+                                                Binding="{Binding MemberName}"
+                                                Width="*"/>
+
+                            <DataGridTextColumn Header="Type"
+                                                Binding="{Binding Type}"
+                                                Width="120"/>
+
+                            <DataGridTextColumn Header="Date"
+                                                Binding="{Binding Date}"
+                                                Width="150"/>
+
+                            <DataGridTextColumn Header="Status"
+                                                Binding="{Binding Status}"
+                                                Width="120"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+
+            <!-- Action Buttons -->
+            <Border Grid.Column="2"
+                    Background="#F3F3F3"
+                    CornerRadius="18"
+                    Padding="30">
+
+                <StackPanel VerticalAlignment="Center">
+                    <Button Content="✓   Check In"
+                            Background="#67F36F"
+                            Style="{StaticResource ActionButtonStyle}"/>
+
+                    <Button Content="↩   Check Out"
+                            Background="#FF0C0C"
+                            Margin="0,7,0,0"
+                            Style="{StaticResource ActionButtonStyle}"/>
+
+                    <Button Content="▦   Manage Books"
+                            Background="#FF7A7A"
+                            Margin="0,7,0,0"
+                            Style="{StaticResource ActionButtonStyle}"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Overdue Books Table -->
+        <Border Grid.Row="4"
+                Background="#F3F3F3"
+                CornerRadius="18"
+                Padding="12"
+                Margin="0,10,0,0">
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="28"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Overdue Books"
+                           FontSize="15"
+                           FontWeight="Bold"
+                           Foreground="Black"/>
+
+                <DataGrid x:Name="OverdueBooksGrid"
+                          Grid.Row="1"
+                          AutoGenerateColumns="False"
+                          CanUserAddRows="False"
+                          IsReadOnly="True"
+                          HeadersVisibility="Column"
+                          Background="White"
+                          BorderThickness="0"
+                          RowHeight="30"
+                          ColumnHeaderStyle="{StaticResource GridHeaderStyle}">
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Book Title"
+                                            Binding="{Binding BookTitle}"
+                                            Width="*"/>
+
+                        <DataGridTextColumn Header="Member"
+                                            Binding="{Binding MemberName}"
+                                            Width="*"/>
+
+                        <DataGridTextColumn Header="Due Date"
+                                            Binding="{Binding DueDate}"
+                                            Width="180"/>
+
+                        <DataGridTextColumn Header="Days Overdue"
+                                            Binding="{Binding DaysOverdue}"
+                                            Width="180"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>
